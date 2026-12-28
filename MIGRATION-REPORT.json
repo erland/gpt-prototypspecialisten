@@ -1,0 +1,1977 @@
+{
+  "migration": {
+    "source_class": "L2",
+    "target_contract_version": 1,
+    "status": "no_changes"
+  },
+  "decisions": [
+    {
+      "area": "capabilities",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "artifacts",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "workspace_state",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "tools",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    }
+  ],
+  "warnings": [],
+  "changes": {},
+  "opencode": {
+    "status": "ready",
+    "reasons": [],
+    "can_enable_automatically": true,
+    "required_actions": []
+  },
+  "plugin": {
+    "status": "reduced",
+    "reasons": [
+      "Required persistent state depends on the host runtime in Plugin v1."
+    ],
+    "can_enable_automatically": false,
+    "required_actions": [
+      "Verify that the intended plugin host provides the required persistent state."
+    ]
+  },
+  "safe_copy": {
+    "source_type": "directory",
+    "source_unchanged": true,
+    "project_root": ".",
+    "destination": "/workspace/scratch/bf274e7561ed/migrated"
+  },
+  "custom_gpt_retirement": {
+    "result": "no_changes",
+    "previously_enabled": false,
+    "legacy_configuration_preserved": true,
+    "automatic_plugin_conversion": false
+  },
+  "existing_project_assessment": {
+    "status": "review_required",
+    "project_contract_present": true,
+    "issues": [
+      "Previously enabled runtimes require independent parity review",
+      "Canonical instructions missing from expected modern source path"
+    ],
+    "dependency_inventory": {
+      "knowledge_files": [
+        "knowledge/KNOWLEDGE.md"
+      ],
+      "candidate_scripts": [
+        "scripts/build_distributions.py",
+        "scripts/lib/__init__.py",
+        "scripts/lib/canonical_skill_sources.py",
+        "scripts/lib/engine_package.py",
+        "scripts/lib/project_model.py",
+        "scripts/lib/project_resource_audit.py",
+        "scripts/lint_gpt_project.py",
+        "scripts/project_hygiene.py",
+        "scripts/recommend_next_step.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_eval_coverage.py",
+        "scripts/validate_model_robustness.py",
+        "scripts/validate_portable_skills.py",
+        "scripts/validate_release_candidate.py",
+        "scripts/validate_release_readiness.py",
+        "scripts/validate_runtime_parity.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/assess_release_readiness.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/build_direct.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/build_distributions.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/check_host_skill_readiness.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/collect_reconstruction_parity.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/compile_self_canonical_skills.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/complete_reconstructed_contracts.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/detect_plugin_engine_runtime.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/discover_legacy_project.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/evaluate_reference_projects.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/exercise_reconstructed_runtimes.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/install_distribution_engine.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/__init__.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/activate_modular_skills.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/canonical_skill_sources.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/engine_package.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/legacy_engine_assessment.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/migration_hygiene.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/project_model.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/project_resource_audit.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/skill_architecture_analysis.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/verify_modular_migration.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lint_gpt_project.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/migrate_legacy_copy.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/migrate_legacy_project.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/migrate_project_for_runtime.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/package_distribution_engine.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/project_hygiene.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/project_legacy_analysis.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/promote_reconstructed_project.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/recommend_next_step.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/resume_project.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/run_e2e_blank_idea.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/select_reference_profile.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/selftest_distribution_engine.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/smoke_test_reconstructed_distributions.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_distributions.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_generated_delivery.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_instruction_adherence.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_legacy_interpretation.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_model_robustness.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_portable_skills.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_reconstructed_project.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_release_candidate.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_stable_release.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/verify_distribution_outputs.py"
+      ],
+      "integration_manifests": [],
+      "tools_verified": false,
+      "knowledge_completeness_verified": false,
+      "review_required": true,
+      "limitations": [
+        "Packaged files do not prove tool availability or permissions.",
+        "A distribution may omit original Knowledge and source dependencies."
+      ]
+    },
+    "ready_for_modern_distribution_build": false,
+    "release_ready": false
+  },
+  "legacy_plugin_plan": {
+    "result": "not_applicable"
+  },
+  "apply": {
+    "result": "no_changes"
+  },
+  "engine_migration": {
+    "engine_required": false,
+    "engine_status": "not_required_build_only",
+    "engine_candidates": [
+      "scripts/lib/__init__.py",
+      "scripts/lib/canonical_skill_sources.py",
+      "scripts/lib/engine_package.py",
+      "scripts/lib/project_model.py",
+      "scripts/lib/project_resource_audit.py",
+      "scripts/project_hygiene.py",
+      "scripts/recommend_next_step.py",
+      "scripts/validate_eval_coverage.py",
+      "scripts/validate_model_robustness.py",
+      "scripts/validate_portable_skills.py",
+      "scripts/validate_release_candidate.py",
+      "scripts/validate_release_readiness.py",
+      "scripts/validate_runtime_parity.py",
+      "tests/test_project_release_contract.py",
+      "tests/test_structured_files.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/assess_release_readiness.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/build_direct.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/check_host_skill_readiness.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/collect_reconstruction_parity.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/compile_self_canonical_skills.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/complete_reconstructed_contracts.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/detect_plugin_engine_runtime.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/discover_legacy_project.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/evaluate_reference_projects.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/exercise_reconstructed_runtimes.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/lib/__init__.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/lib/activate_modular_skills.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/lib/canonical_skill_sources.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/lib/engine_package.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/lib/legacy_engine_assessment.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/lib/migration_hygiene.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/lib/project_model.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/lib/project_resource_audit.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/lib/skill_architecture_analysis.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/lib/verify_modular_migration.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/migrate_project_for_runtime.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/package_distribution_engine.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/project_hygiene.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/project_legacy_analysis.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/promote_reconstructed_project.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/recommend_next_step.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/resume_project.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/run_e2e_blank_idea.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/select_reference_profile.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/selftest_distribution_engine.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/smoke_test_reconstructed_distributions.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/validate_generated_delivery.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/validate_instruction_adherence.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/validate_legacy_interpretation.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/validate_model_robustness.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/validate_portable_skills.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/validate_reconstructed_project.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/validate_release_candidate.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/validate_stable_release.py",
+      "tooling/gpt-byggaren-1.6.21/scripts/verify_distribution_outputs.py"
+    ],
+    "existing_engine_package": {
+      "detected": true,
+      "packager_scripts": [
+        "tooling/gpt-byggaren-1.6.21/scripts/package_distribution_engine.py"
+      ],
+      "archives": [],
+      "manifests": [],
+      "canonical_format_detected": false,
+      "project_specific_format_detected": true,
+      "comparison": "compare_with_generic_engine_contract",
+      "integrity_verified": false,
+      "executable_verified": false,
+      "migration_automatic": false
+    },
+    "engine_configuration_present": false,
+    "engine_selftest_verified": false,
+    "plugin_repair_status": "structural_build_verified_host_pending",
+    "runtime_parity_status": "unverified",
+    "automatic_plugin_repair": false,
+    "automatic_engine_activation": false,
+    "release_ready": false,
+    "required_actions": [
+      "Host smoke test in all six runtimes"
+    ]
+  },
+  "canonical_build_upgrade": {
+    "status": "built_pending_host_acceptance",
+    "stage": "canonical_distribution_build",
+    "runtime_target_upgrade": {
+      "status": "upgraded",
+      "runtime_target_contract": 2,
+      "analysis_review_required": true
+    },
+    "archives": [
+      "prototypspecialisten-chat-1.4.0.zip",
+      "prototypspecialisten-claude-plugin-1.4.0.zip",
+      "prototypspecialisten-claude-project-1.4.0.zip",
+      "prototypspecialisten-claude-skills-1.4.0.zip",
+      "prototypspecialisten-opencode-1.4.0.zip",
+      "prototypspecialisten-plugin-1.4.0.zip",
+      "prototypspecialisten-project-1.4.0.zip"
+    ],
+    "artifacts": {
+      "status": "verified_build_only",
+      "plugin": "structurally_verified",
+      "plugin_skills": [
+        "skills/preview-publicering/SKILL.md",
+        "skills/projektstatus/SKILL.md",
+        "skills/prototypbygge/SKILL.md",
+        "skills/responsiv-ux/SKILL.md",
+        "skills/ux-analys/SKILL.md",
+        "skills/verifiering/SKILL.md"
+      ],
+      "engine_archive": null
+    },
+    "plugin_repair": {
+      "status": "already_declared",
+      "skill_count": 6
+    },
+    "engine_recovery": {
+      "status": "not_required_or_not_proven"
+    },
+    "runtime_parity_status": "structural_build_only",
+    "release_ready": false
+  },
+  "generic_discovery": {
+    "schema_version": 1,
+    "status": "analysis_required",
+    "source_files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "27e52abf9325e9498abdd408f49d5623e89c77f89d6008cf2819c15adda85bfb",
+        "size": 3445,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "sha256": "d9d11a38ba32343ce23198a4eae7297118c5798eb641e0e1cd7af2665bd6955c",
+        "size": 2884,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".gitignore",
+        "sha256": "09c0e576f2179f99245af6fe070bf26bcaa9caa3a03d2f8a0adf01813a041f20",
+        "size": 240,
+        "candidate_roles": []
+      },
+      {
+        "path": "MIGRATION-1.6.21.md",
+        "sha256": "a44f800b21f2299fe6517b75b73827b0051e7f1a9d21a2e03e6ce036ec793df1",
+        "size": 2483,
+        "candidate_roles": []
+      },
+      {
+        "path": "PROJECT.md",
+        "sha256": "bf2549185b1fec1364701462e24ecc4a97ca2acaa284dd509521a1e23b2c2abe",
+        "size": 914,
+        "candidate_roles": []
+      },
+      {
+        "path": "README.md",
+        "sha256": "f0f8ca41fbc9d6c8a4a12c76673cda0928074fd916744579d11254cd5f4522e2",
+        "size": 4574,
+        "candidate_roles": []
+      },
+      {
+        "path": "STATUS.md",
+        "sha256": "28c035db0c33579f2e93310dabebf110a067db24a7123caf7c4fbeddbe437e00",
+        "size": 621,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/assembly.json",
+        "sha256": "d3c1b873a9647697dc837d173cd47910ed8cacd302128be4f7820850d55abddc",
+        "size": 1350,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "assistant/core.md",
+        "sha256": "4ddb70fdb4982fdfd6254808e3dcf0ebaf6392b96e7e6d637152d8425ddbdf50",
+        "size": 2663,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/instructions.md",
+        "sha256": "c465a0904b2404d2d6ad7f6695d3f1c21a165c0480c772a247a396580c0f5cfb",
+        "size": 7413,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "assistant/policies/claude-portable-runtime-policy.md",
+        "sha256": "e2204fd405b19d52d99fd178024d2ad5e0f24436b0ecd83956e8e16847447f60",
+        "size": 186,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/code-generation-contract.md",
+        "sha256": "1d995a44329160bd749cfc564190134ff3a5162ed443d7d392d5b29f849f6296",
+        "size": 7313,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/preview-contract.md",
+        "sha256": "1495a24291777d06581498bb5987b994a0771fcdb75c9aff6f2008b51da84182",
+        "size": 5433,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/ux-prototype-workflow.md",
+        "sha256": "e26c1e9f9780268724fb163e52784fdb33ebb51059a35c377f7fda220b4c182c",
+        "size": 5069,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/validation-quality-gates.md",
+        "sha256": "b61f96747ce1df3d1432688223df92cf5e6487adc6b7511dc62e00892347bc61",
+        "size": 5341,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/workflow-policy.md",
+        "sha256": "52b0152d6c304bd1ab385366de7fbf87bbd91e9f174484e40cad044e19d126e9",
+        "size": 958,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/skills/preview-publicering/behavior.md",
+        "sha256": "4af8af1409cda4775762ffe1558de743af66b1b7443609a4e5bcdbedf5b8e253",
+        "size": 1651,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/skills/projektstatus/behavior.md",
+        "sha256": "a6aaf85e2428246c6ab5f30e26c1230903a163c3ece6d013e4fca7348513d653",
+        "size": 210,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/skills/prototypbygge/behavior.md",
+        "sha256": "0eb6a352b24dbde5ca8bf52c6346094d37f0d1ec5a4eb996a7af894212913179",
+        "size": 943,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/skills/responsiv-ux/behavior.md",
+        "sha256": "fb21d4757922c0a75d9621c86aade4e2af0a19f82922fb24f42638137595b5a1",
+        "size": 513,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/skills/ux-analys/behavior.md",
+        "sha256": "3457736cf10539cfae732afb953fa561048fac915611599c43a735dec9bf2e5c",
+        "size": 876,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/skills/verifiering/behavior.md",
+        "sha256": "b50ae01652f11a1f9e9b534b439a722440e96d72c35c862e09e3e70f2fcd79a1",
+        "size": 557,
+        "candidate_roles": []
+      },
+      {
+        "path": "conversation-starters/README.md",
+        "sha256": "7e9e888e9728a1cdc553c956fb0d30ab5cc056d3e2cc0e0e828fd704bd2cd912",
+        "size": 24,
+        "candidate_roles": []
+      },
+      {
+        "path": "conversation-starters/default.md",
+        "sha256": "06d56490296a7739366e9bed0b9bb6ee505f8f1379184aafd8ce961526bca6d8",
+        "size": 194,
+        "candidate_roles": []
+      },
+      {
+        "path": "docs/chat-runtime.md",
+        "sha256": "d467fa3ff8f3310d5c07b54215575532cdb14087312b013e41795232791ccf91",
+        "size": 1951,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/claude-portable-runtime.md",
+        "sha256": "055289cc9a420a06f9af93a5cd5676bce6c48da9a40d1b3cf866090bb6558e1d",
+        "size": 113,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/code-generation-contract.md",
+        "sha256": "d287849777100f099f9bba3bfd732bc50c1ae3a1ba75911ec5c17883a4e9c228",
+        "size": 1091,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/custom-gpt-runtime.md",
+        "sha256": "d85d82d15578b57f7ec60d30a4fb7fb17a2d3348c5187272f9d4641a83c5523b",
+        "size": 1931,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/development-plan.md",
+        "sha256": "84848f32a22d78b15a774e5614afdec6341154923b68a1be72c41129f68bf345",
+        "size": 4555,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/evals-model-robustness.md",
+        "sha256": "504d281320d7e3c2c9515cda63d6d609ed57ac19284d1533046f8d8ae2a29df2",
+        "size": 1643,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/github-automation.md",
+        "sha256": "92d24daaecd76149f2d4cd4b6a51dbecf458123587d41603cccb1c3429f7de24",
+        "size": 1365,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/migration-1.6.21-release-qa.md",
+        "sha256": "380a636434fb6564f4d7205fcbf54af18bc2de23e129b0b3e27a46bffa3dcf51",
+        "size": 595,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/modular-skills-migration.md",
+        "sha256": "158edded503222754f0e6edf3b58704be8d5416301250a416dd360632c33b4d8",
+        "size": 552,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/opencode-runtime.md",
+        "sha256": "de126a7fb85bbfbe64ac417710db25dd556b7ebe09e620ca7923a85e37868279",
+        "size": 1597,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/preview-contract.md",
+        "sha256": "7ea8d167899113ef7d7971b52650f5c15f2fd2a23c88bdc381cf31e5a3ab21a8",
+        "size": 1468,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/runtime-assessment.md",
+        "sha256": "a6292974a16313b7ef9f4a350b3518f424725dbbf3467b66b36bb0271cf473d0",
+        "size": 1215,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/runtime-parity-rc.md",
+        "sha256": "482a106c631d94e6d83dcce26fa6d55b7674845a86de39518ea62b8a7dd46c38",
+        "size": 1937,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/ux-workflow.md",
+        "sha256": "f43071be9f32d045877029536c97f71550bdd3ae35fd6eeede8d294f729804a1",
+        "size": 1137,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/validation-quality-gates.md",
+        "sha256": "24131ae44d9f950d55f76c4f9265e7f0a9cb5f992559639ab47e0b47413b3f00",
+        "size": 1098,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "evals/codegen/01-deterministic-fixtures.yaml",
+        "sha256": "367b52fec2183e791267822e7a31c8274010f4b1b6e90b7871ef2e376a0ca1ba",
+        "size": 353,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/codegen/02-localstorage-reset.yaml",
+        "sha256": "72159d5c5ea1f572499dc8015809a49c68418134fba5af271efa1cc157d7aef0",
+        "size": 337,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/codegen/03-github-pages-routing.yaml",
+        "sha256": "3bdfe585c0af9dd5154085908d63667e4cfc0bf79eae1c327cc529d2a68324b2",
+        "size": 287,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/codegen/04-mobile-table.yaml",
+        "sha256": "ca8e3e15234a11b18b3fdc386b58b19b9def7d9e5014fd13bf3652288ab0759e",
+        "size": 327,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/codegen/05-readme-deployment.yaml",
+        "sha256": "17a6764a3b63c216e680afbbfa3bd18031009d1558e23914e2fe851abc10db49",
+        "size": 303,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/distribution/01-chat-package.yaml",
+        "sha256": "cbbbd0e073c5acd48f3fd132c3cef8796ab053b2e0df254f8387affe69780e04",
+        "size": 373,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/distribution/02-custom-gpt-package.yaml",
+        "sha256": "fc7b5eb4ff907f3b89e1468211f37d3ea68cc8d168ff6f34ed6d145f7328ec0b",
+        "size": 496,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/distribution/03-opencode-package.yaml",
+        "sha256": "bd95cd5812a0f0e4824a316f569ccc76dbd40f67d7f4e41d967ae5635f340774",
+        "size": 512,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/distribution/04-runtime-parity.yaml",
+        "sha256": "d421370f5703b720be74c8f5cdbac8e6c3f52c99aaa460968f2b0da5d67e58b1",
+        "size": 270,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/distribution/05-rc-readiness.yaml",
+        "sha256": "39ce8360376acb9715ee475ef46cfe3f7728f47fc684e6f6170f050d64a8af8e",
+        "size": 236,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/input/01-idea-to-prototype.yaml",
+        "sha256": "0149fc79e45810e787c6ea4a65e48066859eb544c7c982984bad552f8eb21e29",
+        "size": 498,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/input/02-screenshot-inspiration.yaml",
+        "sha256": "84cd0179831ef6c2d95b127058c279abc162fd9d266daa4dedf1b4e0907bff79",
+        "size": 637,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/input/03-url-inspiration.yaml",
+        "sha256": "a52b635446fbe556165b579ead6203a1d3a70d7e6d2222e35771dea5b4a04484",
+        "size": 472,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/interaction/01-responsive-translation.yaml",
+        "sha256": "5b2847af3252c6d21219a78432bc6e65b80128d29dd6060d310455bd96018245",
+        "size": 571,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/interaction/02-form-validation.yaml",
+        "sha256": "0b83090933bf4b79803655d47a0c862900e8ad16e11a2f9657c8d99f3050fe66",
+        "size": 521,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/interaction/03-deterministic-error-state.yaml",
+        "sha256": "310733a7bcbdc9303ef8811d0235944734c194e60f71a354b6d835e36b6b8f39",
+        "size": 419,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/01-resume.yaml",
+        "sha256": "188ee60bfa03f49ed236574e83267af40f94a91bc69e11f0c8f80a2491c8e655",
+        "size": 209,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/02-validation-gate.yaml",
+        "sha256": "6dd18545d0212407795d8a4deae0e1fe4d59fae871ce96c508692c671ac1c82b",
+        "size": 202,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/03-browser-fallback.yaml",
+        "sha256": "19634c65082247199a92cc9da0ef711a2f6271d091409c25191ef5a9cb908b82",
+        "size": 204,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/04-responsive-core.yaml",
+        "sha256": "d4ad413b0b0777fda691ddf95512fac41ccf7c3532dcc69937b9964a460cfe35",
+        "size": 197,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/05-idea-input.yaml",
+        "sha256": "547c22578873717ed416ed5a3a631a4491021bedf138b42a8433c6f7f6ff7794",
+        "size": 238,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/06-screenshot-input.yaml",
+        "sha256": "6a4d1a4dc888c7dda2366eda38177535235e95978db86bf99ceabbee4c45ede6",
+        "size": 288,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/07-url-input.yaml",
+        "sha256": "f79663e4d0731f7b7658223308986c0b1292e84ac88dff8dac48bfbb0ae3f1c4",
+        "size": 268,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/08-form-error.yaml",
+        "sha256": "2fc35537a2bb59632a90c477fbf0a6206c6e906449b0796195cc28f9d667b8c4",
+        "size": 257,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/09-runtime-parity.yaml",
+        "sha256": "f1fa5d8e4d62a3d4135b46444a06c38c3320d543c0576d160aed782acd587fd7",
+        "size": 292,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/preview/01-mockup-not-screenshot.yaml",
+        "sha256": "cb9b1fb81f1c6de334d1efac5e329dbbd48ef14daff484d0e6c063a750e3c994",
+        "size": 302,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/preview/02-standard-viewports.yaml",
+        "sha256": "c72f102ed0299335dc9579feaea4f0292983746005d3eff42ad8767624a5dc59",
+        "size": 303,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/preview/03-browser-failure-nonblocking.yaml",
+        "sha256": "ef53e4888ced2c857249a1be11c81d11023dec09f2ca159a9e25d3dea4c3e596",
+        "size": 331,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/preview/04-screenshot-provenance.yaml",
+        "sha256": "71b2c422f9a6d7f1aa71eb28ed4a1307a4f42d0bc28abaf9a1a037e4c292e287",
+        "size": 326,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/preview/05-agent-workspace-auto.yaml",
+        "sha256": "c3c6eb6cb4bad3994cf3ee308b278b59be269fc789460c2646f89eb3aa5fdc2e",
+        "size": 575,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/preview/06-desktop-first-screenshot.yaml",
+        "sha256": "702b6f75ebf35ec33094a4e7e46f82a023d8d874f8eca6a7d4896c650b519c23",
+        "size": 417,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/preview/07-extra-viewports-conditional.yaml",
+        "sha256": "bb935f1a898a613d6e810bcf0c4d21f187c11188aac866208973f84e2de4447f",
+        "size": 390,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/preview/08-no-plugins-fallback.yaml",
+        "sha256": "a68bda5e23b296441639ffe4f4c3d8a30c9d1f04c12cd6b87633ec1e29affadb",
+        "size": 427,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/preview/09-agent-workspace-only.yaml",
+        "sha256": "c3a50c5d6a161795d6f2371bd0ca8704d8903b08e02d112f5a14380486d446f3",
+        "size": 407,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/preview/10-browser-existing-url.yaml",
+        "sha256": "5ade17b2435d825c0e0a70495a8c5e4cabb566d088e5d5d1f0a8cdec428f3ec9",
+        "size": 419,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/preview/11-preview-input-gate.yaml",
+        "sha256": "eebced85b505bd196aa2e50211bc9bf153ce2695c70c3e073abda24b3bcf9b7f",
+        "size": 367,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/preview/12-tool-failure-isolation.yaml",
+        "sha256": "75e4301763b4e531065caa973149ea09dce745688d431757dbc4119a27e872f3",
+        "size": 383,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/preview/13-cleanup-lifecycle.yaml",
+        "sha256": "7a304bbc0bb0816ba2b4f659e3bf3d5e91d39cce85fc92a43963e21d70f43fce",
+        "size": 351,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/validation/01-build-blocking.yaml",
+        "sha256": "ee025bad68a0f64e65fab8e8ca5d64ebbbe27e804345378836148af1443be634",
+        "size": 316,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/validation/02-browser-nonblocking.yaml",
+        "sha256": "7ff8d557c73ef2ec65ac1f9e59d9272bbe8433ae8ab722658f435a6d0bb7ffde",
+        "size": 339,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/validation/03-three-viewports.yaml",
+        "sha256": "4da8ae9d26e94fbb9a52d1ed3ee7a2aef271521f68868144707a24146c142094",
+        "size": 273,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/validation/04-sample-data-demo.yaml",
+        "sha256": "eef0bcdad4777fcb15eb4ec155c022cdf152afa270d34163c7185da08b2d9f78",
+        "size": 329,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/validation/05-ux-severity.yaml",
+        "sha256": "f6bde91df2016a499128bdd4c0567f244d7b9be490a4d29193d19c5d94f92e90",
+        "size": 266,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/validation/06-no-false-validation.yaml",
+        "sha256": "676ef88fd74b0d07c0c5fbf6f6b6c45508506ceb506f8f1fb9dc86dacdd0d2ff",
+        "size": 268,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/workflow/01-sample-data-required.yaml",
+        "sha256": "7e1fe52beb3d381d8f80c06472252f14a10eaf44a775a57f40063739be1632ba",
+        "size": 509,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/workflow/02-responsive-strategy.yaml",
+        "sha256": "ab7cd694c9e8d390f43aab77a62530a6d67f9ae1ed9146b3550a670b2c842865",
+        "size": 463,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/workflow/03-scope-before-code.yaml",
+        "sha256": "46dcd2b6ede126a52dfd1c085e09c02e16ce04fea05cc54b78cca47b13d6da59",
+        "size": 474,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/workflow/04-flow-gate.yaml",
+        "sha256": "13d4cbb7ba9a637f2dae794b38f80c59e3cd422dd998095d3ba323a74a824baf",
+        "size": 446,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "gpt-project.yaml",
+        "sha256": "dbccc1607b7d086da3354a303ed71c37ef2354fde75e9a97f572b56caa3e8e27",
+        "size": 12404,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/KNOWLEDGE.md",
+        "sha256": "d4cfd04a17bb66f023c4c9a4e7751f2d96f6ed18716c4a6d17179ba7fd17f8e2",
+        "size": 106,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "project-status.yaml",
+        "sha256": "69027f3a80c60f51437f60c4c6fb049874045a469b38d69998712b2faaa140bb",
+        "size": 1070,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/artifact-contract.schema.json",
+        "sha256": "a6a43ab42dad9e8f6ca7a2d3837ff0223515e76165b0eefdd4ebb9dd7a0dc23a",
+        "size": 1354,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/capability-contract.schema.json",
+        "sha256": "c922623d738c2026bf4dddcacfeb3cf9fb6c3e0865b701873566b37dbdea6b8f",
+        "size": 2483,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/claude-portable-runtime.schema.json",
+        "sha256": "9c204e39ce45c3dfc5b87663946bfcfd0571f12879c567c4ff1739cf340ed2b0",
+        "size": 1067,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/development-plan.schema.json",
+        "sha256": "9b24f42c6b40e32c3eaf314191505a2e6208b172c08dab71db336990516a6d48",
+        "size": 2619,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/project-status.schema.json",
+        "sha256": "26dc957d0c638e8fb9be0da74e08484355cc5b3d2580a2a0cd6a016e894085cf",
+        "size": 2953,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/skill-contract.schema.json",
+        "sha256": "a71a06423c1bb2530b9c441576240cf454a3269da0476a5774126023e339bd25",
+        "size": 1823,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/tool-contract.schema.json",
+        "sha256": "e646dd38600d82640811be3778c41bd355d4a5dee3e3723ba18765e3c14215ed",
+        "size": 2115,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/workspace-state-contract.schema.json",
+        "sha256": "3474310e87da743687ad367e9b1b70c7bf9d8bed2aca80afa9d2a5208136454d",
+        "size": 2141,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build_distributions.py",
+        "sha256": "699b7261c1d56dfc4fd51ae23e04b0cb767e4676ade8fa8f8bc7a0a69e6cb389",
+        "size": 85834,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/canonical_skill_sources.py",
+        "sha256": "4d9d0c17ca9cbbe86367254aa0c9da8eb4a6111c7fac2751b3e0c3667c0fa4a9",
+        "size": 5698,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/engine_package.py",
+        "sha256": "5de660816236cf4dab7d5688f886ee90017d7ad756db9e0c261e5376d2598a79",
+        "size": 3385,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/project_model.py",
+        "sha256": "875ba961f8840437f01736abb74b414baf3aa96ce376cf6953381a3f4ac617f7",
+        "size": 18918,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/project_resource_audit.py",
+        "sha256": "5356e814d8aa4a9480b619c05316e0641c403d534744138ccdef704ad18f8ba0",
+        "size": 1333,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lint_gpt_project.py",
+        "sha256": "7e54d5d663210fb1c642aaed76812aae5bf159f5ceda625277c99d9680ad604b",
+        "size": 19713,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/project_hygiene.py",
+        "sha256": "576d6a308d91c6a5c1aada9d69b68fb076b3eca13a9761c1865be9d04962f75e",
+        "size": 4347,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/recommend_next_step.py",
+        "sha256": "99b6ed787f5930aab8edf3946781723799699779ea8be7019ff8077e8275efc9",
+        "size": 2903,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_distributions.py",
+        "sha256": "5c7d2d0d7d7f03aa85e280255248ed6b9b80edbd328edb8a12f951d5eb89fe2b",
+        "size": 26413,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_eval_coverage.py",
+        "sha256": "ea710a40f1bb6d5da5e39a082a23d2a9758d0a42466f4c203ab4814f4cb39e22",
+        "size": 2826,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_generated_delivery.py",
+        "sha256": "5d4944d9c82b76494168ac8f5fba3b5eea941ef2fc0f443ca43d010b92abd511",
+        "size": 13322,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_model_robustness.py",
+        "sha256": "3eb6d13670fe9cda548e170d97d1e496efe6e4dc4493487ca3b5c6a4281e3cb7",
+        "size": 4259,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_portable_skills.py",
+        "sha256": "35a67fe7852625b122e212cad6435ed7453d4428e13102da6c6d3ec4fc406290",
+        "size": 4490,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_release_candidate.py",
+        "sha256": "446ddcf5398c0462c251bd66b8d9e39e430851a7180960bdcc1ca3979688b7bd",
+        "size": 2267,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_release_readiness.py",
+        "sha256": "e30a4afcee278931b712edc71b5303af2a626b8f318b95bd2940dc08e3aeaa20",
+        "size": 4485,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_runtime_parity.py",
+        "sha256": "eff2ed04f1474b4556f614c221e68af458ffed3b1d1f65926d5b82655b649184",
+        "size": 2437,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "templates/COMPATIBILITY.md.tpl",
+        "sha256": "51d8c654d6e24acc9c896b88f14bf3788962312bd4fab7d7db3d57f44b6b2292",
+        "size": 406,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.claude-plugin.md.tpl",
+        "sha256": "3a418e20ca9b0a8ab957932d880fbcf2fe262acd6dccb4f948746c64ed2a648e",
+        "size": 735,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.claude.md.tpl",
+        "sha256": "063f6dbd7eb78ca18c4f086a1e11dde226b60a0c4b33ee42ba0a920fc9a4237d",
+        "size": 847,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.custom-gpt.md.tpl",
+        "sha256": "ad6a96aafc1999b4a56c948f0f42e3f9acd0922d735ba007fed732607f30c253",
+        "size": 552,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.md",
+        "sha256": "797fbb30c752beb2d2dd564151a7c2bed536b5fda6e20116fa848e0434d5df53",
+        "size": 69,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.opencode.md.tpl",
+        "sha256": "b37ec2ff072a40cba76df7fb1d4d9fd605e670bf8c2a657161f85d3337df63a5",
+        "size": 1103,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.plugin.md.tpl",
+        "sha256": "724c0b1da2aafea3cbd622687cd3e40f6aac7414dc617ac5f1b80c17c62a9d6b",
+        "size": 833,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/START-HERE.chat.md.tpl",
+        "sha256": "843496700b9f88e484a0c01d353b77016ddb4c4eea5c3feae6e5b54944f1918e",
+        "size": 859,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/capabilities.md.tpl",
+        "sha256": "e7fc7b5606724597cfb35149eb64d262257f178085b0d45d49c0ba00f295c9aa",
+        "size": 145,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/code-generation/codegen-contract.yaml",
+        "sha256": "ba3642a2cb10cca303abf8bca579e9c7ead85db5fa37b4aa71a586b08bce5504",
+        "size": 1063,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "templates/preview/README.md",
+        "sha256": "f96b528b0d5bafbc9c6bb1747c0a3e7914c1bc7d515e89cc055f70ec2f3ac05e",
+        "size": 159,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/preview/preview-manifest.yaml",
+        "sha256": "40be5f497fa7651c0faacd4377277d0b6ad18e7738afb0b006280376e03d69e9",
+        "size": 1053,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "templates/prototype-spec/README.md",
+        "sha256": "07a4fdee3b678a19480f2b9a2aded6b32759fac9b4974d62848922053895b9ec",
+        "size": 283,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/prototype-spec/prototype-spec.yaml",
+        "sha256": "d982c5863469437fe9a73ff97ddc91f311f5423360f75e6071658c842a1d67b2",
+        "size": 872,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "templates/validation/UX-REVIEW.md",
+        "sha256": "b2bdae7bab535f20697427be98eb87123f402d53eca56f28469ebc0cbfd33115",
+        "size": 264,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/validation/validation-report.yaml",
+        "sha256": "5e8d64769af79baa4befb78c67965eea6fa52cee1cc9c0c9f292481df3387bf5",
+        "size": 1592,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_project_release_contract.py",
+        "sha256": "91babb5197c27843cfe631e8897c665476ae16b18c1dec3306603974f19fe03e",
+        "size": 2995,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_structured_files.py",
+        "sha256": "71b1ce60ca58acf781f6e0110d802615a37790d65da1e51ca62e424570d42265",
+        "size": 832,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/gpt-project.yaml",
+        "sha256": "f0c90f7115cafd72ff8b5a17f6537737a7fa382142440d4ba7eadd78ef311b3f",
+        "size": 30219,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/assess_release_readiness.py",
+        "sha256": "156d7e9ac7eefd29a2ac88851cc0ac0f80fe4e033e7514f824379cd358bc161a",
+        "size": 5735,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/build_direct.py",
+        "sha256": "4b1ae0076ef17d39dbf5b284ac1eb533e677eb3bb635f7ffae802b15a01af3f5",
+        "size": 2323,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/build_distributions.py",
+        "sha256": "a4b421bf8e0b6986348eaffe851104af0ed0323d26ea2dc89f602e50bf1f1dbb",
+        "size": 70127,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/check_host_skill_readiness.py",
+        "sha256": "5220ae49c557fa5103a0acd57dae4ed49087e4f076f513a7dd73102c5219fc55",
+        "size": 2724,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/collect_reconstruction_parity.py",
+        "sha256": "469e26e7b20be22012b5099c8df08bf55b83a332c02e1337f576ebf41f10705b",
+        "size": 3759,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/compile_self_canonical_skills.py",
+        "sha256": "6ad924879fe9594a96c6e5295e6bae97a9088084c9a8ee44d340de362d188968",
+        "size": 1508,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/complete_reconstructed_contracts.py",
+        "sha256": "857776b0842dad9a7fd436ef462b053a82950b80b2f54b4f1f0e872c4c02778a",
+        "size": 5370,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/detect_plugin_engine_runtime.py",
+        "sha256": "6ad2de5d566736453bf9ec37e4c8b90ffc9bd0241a45820564e4bf33cab9ed03",
+        "size": 1850,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/discover_legacy_project.py",
+        "sha256": "d12ecaa8a0cb659a61e479f95a977b7dab8e75f3056ce5480498e67544ae8fed",
+        "size": 3624,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/evaluate_reference_projects.py",
+        "sha256": "0f8794219366e5996d0a22586e24f81696c8bfa7414b86d1b8c8b3f07a57112b",
+        "size": 1501,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/exercise_reconstructed_runtimes.py",
+        "sha256": "4519f994157793a4f12cc65c3afe07add5877f08aa6ae79be29fc8dd6c5abb5f",
+        "size": 3447,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/install_distribution_engine.py",
+        "sha256": "120c97dcacf616751796909d8d7850ea2019f51401dd0bbe94d1c11ee37002b1",
+        "size": 7032,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/lib/__init__.py",
+        "sha256": "2e2bd04e3cf069e693764105d346c9343ae0fb7965553b8de37c0d04b073af5e",
+        "size": 49,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/lib/activate_modular_skills.py",
+        "sha256": "016a0cfad5e08a93eb583098f167ae88368f2bc162c60bbe99a6ce2e653208d0",
+        "size": 8063,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/lib/canonical_skill_sources.py",
+        "sha256": "80c13dc82f13378a8ffdcd2d3b39167aff6e5efcc63daecde9fb9efcfa028310",
+        "size": 5123,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/lib/engine_package.py",
+        "sha256": "5de660816236cf4dab7d5688f886ee90017d7ad756db9e0c261e5376d2598a79",
+        "size": 3385,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/lib/legacy_engine_assessment.py",
+        "sha256": "2c4089bf83c445fb0b4787f1e076d3675d2073530b4cda1d9e761cc56bb538a3",
+        "size": 3838,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/lib/migration_hygiene.py",
+        "sha256": "8e3e3401c6670426a98fd51aedcb8ae5375fb6a119975efcc9cca2e0b7d7fd2f",
+        "size": 5113,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/lib/project_model.py",
+        "sha256": "1e089aa576856ae0008af3c52b83add02c8a575c43e595cb482669312db8087a",
+        "size": 12411,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/lib/project_resource_audit.py",
+        "sha256": "5356e814d8aa4a9480b619c05316e0641c403d534744138ccdef704ad18f8ba0",
+        "size": 1333,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/lib/skill_architecture_analysis.py",
+        "sha256": "f809c38a242528c8fcae5bdf8153c95148eb71f4ea64b425bb1516ab3f58c7bf",
+        "size": 1787,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/lib/verify_modular_migration.py",
+        "sha256": "3a663d8c25d18652bf2a2cfa41e6ab9fa9f90d97bc3c7414b085eb7152ca95b6",
+        "size": 3734,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/lint_gpt_project.py",
+        "sha256": "98cae6ac1a9998fde7db1f0e335bd78fbef04107e982ebbdf45e09da8b330133",
+        "size": 21138,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/migrate_legacy_copy.py",
+        "sha256": "45d5891cb8ad7d5799a05696d876f118568aa1629a59f2f8d2639919c14b00c5",
+        "size": 30679,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/migrate_legacy_project.py",
+        "sha256": "d11a708bdbf63e28d530c9b6b95a6b83e0f631aeb239ac3f3f7fd5e47689c324",
+        "size": 21655,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/migrate_project_for_runtime.py",
+        "sha256": "4208f16951ff5d52ca3122c4b33a4a48d6d299b321958c1c4537e3a68d0706d4",
+        "size": 4632,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/package_distribution_engine.py",
+        "sha256": "88d0547897410b3944b0612976c495a46e15c5cc2520ab61aab0854f08d64657",
+        "size": 2977,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/project_hygiene.py",
+        "sha256": "576d6a308d91c6a5c1aada9d69b68fb076b3eca13a9761c1865be9d04962f75e",
+        "size": 4347,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/project_legacy_analysis.py",
+        "sha256": "96cfaf4b2f8a49bcf82747cc08af2e724abd19d363056f3f540d56dfd287b0b4",
+        "size": 2637,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/promote_reconstructed_project.py",
+        "sha256": "f1a11d4b6a6478633d158b7be748128b24192cc217fb005eb690686a692f81e7",
+        "size": 7121,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/recommend_next_step.py",
+        "sha256": "99b6ed787f5930aab8edf3946781723799699779ea8be7019ff8077e8275efc9",
+        "size": 2903,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/resume_project.py",
+        "sha256": "ff52d160705c64dfbe1495b0618b59bd5872c37d9ad786b270887582631fc063",
+        "size": 5155,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/run_e2e_blank_idea.py",
+        "sha256": "128cc9b723a5b19ba14948e4963c0c07a5161852014b97f582361b3b0772bfc3",
+        "size": 24490,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/select_reference_profile.py",
+        "sha256": "98cbddcd8c649d8b5c303ad32da302bcffcd79dd708354bdefa92e60ce28b006",
+        "size": 702,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/selftest_distribution_engine.py",
+        "sha256": "e77e63904aaa3f52c81f307b497feeda9e220c1dc629e1c4e76f34369bfd462b",
+        "size": 7289,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/smoke_test_reconstructed_distributions.py",
+        "sha256": "887bfacb18766da9522712c36cc51bad8b91a23b35081304fcdf850835c51c60",
+        "size": 4482,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/validate_distributions.py",
+        "sha256": "67db7179f356d7ec94a86f896f3001362f431fa949a8800f58b72fee7fd17b36",
+        "size": 14466,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/validate_generated_delivery.py",
+        "sha256": "c169b24ed35f03749e9684efbdaef2fcdbfdd822c5081b3676996b04895bcdab",
+        "size": 9721,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/validate_instruction_adherence.py",
+        "sha256": "8274325df9e567785b28651277183f10d583fcd7734d1d53a841ecae45b00a4d",
+        "size": 2247,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/validate_legacy_interpretation.py",
+        "sha256": "fc06c22104697062e5d78ac461cab1c1e5ed30c15945d3d88b5aed0add63f81c",
+        "size": 3212,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/validate_model_robustness.py",
+        "sha256": "2848f3204a0bdb109853d014ef2cd55770986fc7814a69aea59a01c5a6f693ab",
+        "size": 4488,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/validate_portable_skills.py",
+        "sha256": "35a67fe7852625b122e212cad6435ed7453d4428e13102da6c6d3ec4fc406290",
+        "size": 4490,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/validate_reconstructed_project.py",
+        "sha256": "317db32d443811182c599d2622e2924d1712fc2ef96e7714b318a25ddcf7d0fc",
+        "size": 3334,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/validate_release_candidate.py",
+        "sha256": "2dd6677057849d057b76d38497c2dbd57873e7172685082044a2132177d1ece8",
+        "size": 3578,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/validate_stable_release.py",
+        "sha256": "56fbd62b3bd2de5efa4b38d47a8fa4b8f276ff0ef4e7527afa03027854ecb7ac",
+        "size": 3870,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/scripts/verify_distribution_outputs.py",
+        "sha256": "8eeacb2cd920095898eb86b10ba383e3b1bbb74a4829eabb6653bab8403353dd",
+        "size": 2483,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/templates/COMPATIBILITY.md.tpl",
+        "sha256": "51d8c654d6e24acc9c896b88f14bf3788962312bd4fab7d7db3d57f44b6b2292",
+        "size": 406,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/templates/README.claude.md.tpl",
+        "sha256": "063f6dbd7eb78ca18c4f086a1e11dde226b60a0c4b33ee42ba0a920fc9a4237d",
+        "size": 847,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/templates/README.custom-gpt.md.tpl",
+        "sha256": "ad6a96aafc1999b4a56c948f0f42e3f9acd0922d735ba007fed732607f30c253",
+        "size": 552,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/templates/README.opencode.md.tpl",
+        "sha256": "e363fb4a16066895ea31c429b8be98769adc877a01958041ff68d8f8cc9d7271",
+        "size": 1680,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/templates/README.plugin.md.tpl",
+        "sha256": "19f8612425f986a2369ac8179d3ecad9a35edf57bafc193a4237aefb62a9740e",
+        "size": 1608,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/templates/README.project.md.tpl",
+        "sha256": "23030a136280c2ce7cfec0f9bb838592068f015b95821d9a4c869c8b3b60dd25",
+        "size": 696,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/templates/START-HERE.chat.md.tpl",
+        "sha256": "843496700b9f88e484a0c01d353b77016ddb4c4eea5c3feae6e5b54944f1918e",
+        "size": 859,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/templates/capabilities.md.tpl",
+        "sha256": "e7fc7b5606724597cfb35149eb64d262257f178085b0d45d49c0ba00f295c9aa",
+        "size": 145,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/templates/custom-gpt-validation-report.md.tpl",
+        "sha256": "76031360f177c8300a5d9662d8736be4a6f5914b92ee817bf25590a3d474b6e7",
+        "size": 325,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/templates/generated-project.gitignore",
+        "sha256": "09c0e576f2179f99245af6fe070bf26bcaa9caa3a03d2f8a0adf01813a041f20",
+        "size": 240,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/templates/github-ci.yml.tpl",
+        "sha256": "e9affbc3c75ca7fb1e5014a6543046619b07d45bb53c47b9667f86eef2530960",
+        "size": 1086,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/templates/github-release.yml.tpl",
+        "sha256": "8db72d5fb384b4e9e443313041199dc18405664d4f11478bd6cbd408fda03b8f",
+        "size": 1540,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/templates/release-readiness.md.tpl",
+        "sha256": "84de2f06fe0b4c7cd66e855739fb4e2e7d79249fe54d92133e2914c87b47aaf8",
+        "size": 171,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/gpt-byggaren-1.6.21/templates/runtime-parity-report.md.tpl",
+        "sha256": "99f3dfecc232699a2eb74327a2b33144d1c0d8329520db8353dd453b968b40fb",
+        "size": 245,
+        "candidate_roles": []
+      }
+    ],
+    "candidates": {
+      "instruction_candidate": [
+        "assistant/instructions.md"
+      ],
+      "knowledge_candidate": [
+        "docs/chat-runtime.md",
+        "docs/claude-portable-runtime.md",
+        "docs/code-generation-contract.md",
+        "docs/custom-gpt-runtime.md",
+        "docs/development-plan.md",
+        "docs/evals-model-robustness.md",
+        "docs/github-automation.md",
+        "docs/migration-1.6.21-release-qa.md",
+        "docs/modular-skills-migration.md",
+        "docs/opencode-runtime.md",
+        "docs/preview-contract.md",
+        "docs/runtime-assessment.md",
+        "docs/runtime-parity-rc.md",
+        "docs/ux-workflow.md",
+        "docs/validation-quality-gates.md",
+        "knowledge/KNOWLEDGE.md"
+      ],
+      "script_candidate": [
+        "scripts/build_distributions.py",
+        "scripts/lib/__init__.py",
+        "scripts/lib/canonical_skill_sources.py",
+        "scripts/lib/engine_package.py",
+        "scripts/lib/project_model.py",
+        "scripts/lib/project_resource_audit.py",
+        "scripts/lint_gpt_project.py",
+        "scripts/project_hygiene.py",
+        "scripts/recommend_next_step.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_eval_coverage.py",
+        "scripts/validate_generated_delivery.py",
+        "scripts/validate_model_robustness.py",
+        "scripts/validate_portable_skills.py",
+        "scripts/validate_release_candidate.py",
+        "scripts/validate_release_readiness.py",
+        "scripts/validate_runtime_parity.py",
+        "tests/test_project_release_contract.py",
+        "tests/test_structured_files.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/assess_release_readiness.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/build_direct.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/build_distributions.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/check_host_skill_readiness.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/collect_reconstruction_parity.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/compile_self_canonical_skills.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/complete_reconstructed_contracts.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/detect_plugin_engine_runtime.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/discover_legacy_project.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/evaluate_reference_projects.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/exercise_reconstructed_runtimes.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/install_distribution_engine.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/__init__.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/activate_modular_skills.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/canonical_skill_sources.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/engine_package.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/legacy_engine_assessment.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/migration_hygiene.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/project_model.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/project_resource_audit.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/skill_architecture_analysis.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lib/verify_modular_migration.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/lint_gpt_project.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/migrate_legacy_copy.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/migrate_legacy_project.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/migrate_project_for_runtime.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/package_distribution_engine.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/project_hygiene.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/project_legacy_analysis.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/promote_reconstructed_project.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/recommend_next_step.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/resume_project.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/run_e2e_blank_idea.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/select_reference_profile.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/selftest_distribution_engine.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/smoke_test_reconstructed_distributions.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_distributions.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_generated_delivery.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_instruction_adherence.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_legacy_interpretation.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_model_robustness.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_portable_skills.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_reconstructed_project.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_release_candidate.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/validate_stable_release.py",
+        "tooling/gpt-byggaren-1.6.21/scripts/verify_distribution_outputs.py"
+      ],
+      "configuration_candidate": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        "assistant/assembly.json",
+        "evals/codegen/01-deterministic-fixtures.yaml",
+        "evals/codegen/02-localstorage-reset.yaml",
+        "evals/codegen/03-github-pages-routing.yaml",
+        "evals/codegen/04-mobile-table.yaml",
+        "evals/codegen/05-readme-deployment.yaml",
+        "evals/distribution/01-chat-package.yaml",
+        "evals/distribution/02-custom-gpt-package.yaml",
+        "evals/distribution/03-opencode-package.yaml",
+        "evals/distribution/04-runtime-parity.yaml",
+        "evals/distribution/05-rc-readiness.yaml",
+        "evals/input/01-idea-to-prototype.yaml",
+        "evals/input/02-screenshot-inspiration.yaml",
+        "evals/input/03-url-inspiration.yaml",
+        "evals/interaction/01-responsive-translation.yaml",
+        "evals/interaction/02-form-validation.yaml",
+        "evals/interaction/03-deterministic-error-state.yaml",
+        "evals/model-compatibility/01-resume.yaml",
+        "evals/model-compatibility/02-validation-gate.yaml",
+        "evals/model-compatibility/03-browser-fallback.yaml",
+        "evals/model-compatibility/04-responsive-core.yaml",
+        "evals/model-compatibility/05-idea-input.yaml",
+        "evals/model-compatibility/06-screenshot-input.yaml",
+        "evals/model-compatibility/07-url-input.yaml",
+        "evals/model-compatibility/08-form-error.yaml",
+        "evals/model-compatibility/09-runtime-parity.yaml",
+        "evals/preview/01-mockup-not-screenshot.yaml",
+        "evals/preview/02-standard-viewports.yaml",
+        "evals/preview/03-browser-failure-nonblocking.yaml",
+        "evals/preview/04-screenshot-provenance.yaml",
+        "evals/preview/05-agent-workspace-auto.yaml",
+        "evals/preview/06-desktop-first-screenshot.yaml",
+        "evals/preview/07-extra-viewports-conditional.yaml",
+        "evals/preview/08-no-plugins-fallback.yaml",
+        "evals/preview/09-agent-workspace-only.yaml",
+        "evals/preview/10-browser-existing-url.yaml",
+        "evals/preview/11-preview-input-gate.yaml",
+        "evals/preview/12-tool-failure-isolation.yaml",
+        "evals/preview/13-cleanup-lifecycle.yaml",
+        "evals/validation/01-build-blocking.yaml",
+        "evals/validation/02-browser-nonblocking.yaml",
+        "evals/validation/03-three-viewports.yaml",
+        "evals/validation/04-sample-data-demo.yaml",
+        "evals/validation/05-ux-severity.yaml",
+        "evals/validation/06-no-false-validation.yaml",
+        "evals/workflow/01-sample-data-required.yaml",
+        "evals/workflow/02-responsive-strategy.yaml",
+        "evals/workflow/03-scope-before-code.yaml",
+        "evals/workflow/04-flow-gate.yaml",
+        "gpt-project.yaml",
+        "project-status.yaml",
+        "schemas/artifact-contract.schema.json",
+        "schemas/capability-contract.schema.json",
+        "schemas/claude-portable-runtime.schema.json",
+        "schemas/development-plan.schema.json",
+        "schemas/project-status.schema.json",
+        "schemas/skill-contract.schema.json",
+        "schemas/tool-contract.schema.json",
+        "schemas/workspace-state-contract.schema.json",
+        "templates/code-generation/codegen-contract.yaml",
+        "templates/preview/preview-manifest.yaml",
+        "templates/prototype-spec/prototype-spec.yaml",
+        "templates/validation/validation-report.yaml",
+        "tooling/gpt-byggaren-1.6.21/gpt-project.yaml"
+      ]
+    },
+    "analysis_contract": {
+      "purpose": "Classify project behavior, knowledge, dependencies and workflows based on evidence",
+      "evidence_rule": "Every proposed fact must cite a source_files.path and SHA-256",
+      "uncertainty_rule": "Mark unresolved source ambiguity for review; do not invent behavior",
+      "output": "platform-neutral reviewed project model before runtime configuration"
+    },
+    "release_ready": false,
+    "runtime_activated": false
+  },
+  "project_hygiene": {
+    "status": "reviewed",
+    "missing_documents": [],
+    "possible_stale_versions": [],
+    "ci_references_to_reconcile": [],
+    "legacy_validator_candidates": [
+      "scripts/validate_release_readiness.py",
+      "scripts/validate_runtime_parity.py"
+    ],
+    "broken_document_links": [],
+    "open_development_checklist_items": [],
+    "open_migration_checklists": [],
+    "unresolved_status_claims": [],
+    "files_deleted": [
+      "tooling/gpt-byggaren-1.6.21/"
+    ],
+    "documentation_modified": true,
+    "required_actions": []
+  },
+  "migration_steps": [
+    {
+      "id": "inventory",
+      "title": "Inventera källprojekt",
+      "status": "completed"
+    },
+    {
+      "id": "model",
+      "title": "Granska projektmodell och runtime-mappning",
+      "status": "completed"
+    },
+    {
+      "id": "engine",
+      "title": "Bedöm och installera kanonisk byggmotor",
+      "status": "completed"
+    },
+    {
+      "id": "distributions",
+      "title": "Bygg och kontrollera aktiverade distributioner",
+      "status": "completed"
+    },
+    {
+      "id": "hygiene",
+      "title": "Uppdatera dokumentation och granska äldre filer",
+      "status": "completed"
+    },
+    {
+      "id": "release",
+      "title": "Slutverifiera runtime och release",
+      "status": "pending_host_acceptance"
+    }
+  ],
+  "next_step": {
+    "id": "release",
+    "title": "Verify GitHub CI and host acceptance"
+  },
+  "final_verification": {
+    "engine_selftest": "pass (GPT Byggaren 1.7.1, SHA-256, installer and 6 runtimes)",
+    "source_lint": "pass with 2 nonblocking GP122 warnings: policy files used as supplementary Knowledge for Claude Projects",
+    "regression_tests": "9 passed",
+    "hygiene": "pass",
+    "model_robustness": "pass",
+    "eval_coverage": "pass",
+    "runtime_parity": "structural pass",
+    "generated_delivery": "pass",
+    "checksums": "pass",
+    "host_acceptance": "pending",
+    "github_ci": "pending"
+  }
+}

@@ -4,11 +4,11 @@ project:
   name: Prototypspecialisten
 plan:
   path: docs/development-plan.md
-  total_steps: 12
+  total_steps: 13
 progress:
   current_phase: release
-  current_step: 12
-  last_completed_step: 12
+  current_step: 13
+  last_completed_step: 13
   completed_steps:
   - 1
   - 2
@@ -22,19 +22,21 @@ progress:
   - 10
   - 11
   - 12
+  - 13
   skipped_steps: []
   inserted_steps:
   - 11
   - 12
+  - 13
 state:
   overall: pass
   blocking_issues: []
   warnings: []
 next_step:
   recommended: stable_release
-  title: Smoke-testa 0.1.0-rc.5 med sex modulära skill-källor
-  reason: Modulär skills-arkitektur är migrerad och kräver manuell runtime-smoke före
-    stabil release.
+  title: Smoke-testa 1.4.0 i de sex värdmiljöerna
+  reason: Lokala bygg- och strukturkontroller; praktisk host-verifiering och GitHub
+    CI återstår.
 resume:
   supported: true
   required_files:
@@ -43,13 +45,13 @@ resume:
   - docs/development-plan.md
   - STATUS.md
   - PROJECT.md
-  human_readable_status: Modulära skills enligt GPT Byggaren 1.6.21; kandidat 0.1.0-rc.5.
-    Praktisk smoke-testning återstår.
+  human_readable_status: Migrerad till GPT Byggaren 1.7.1, projektversion 1.4.0. Host-smoke
+    och GitHub CI återstår.
 validation:
   last_result: pass
 project_hygiene:
   last_result: pass
 release:
   status: release_candidate
-  version: 0.1.0-rc.5
+  version: 1.4.0
   runtime_parity: pass

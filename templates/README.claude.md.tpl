@@ -7,6 +7,7 @@ Detta paket är avsett för vanlig Claude Projects-användning, inte Claude Code
 1. Skapa ett nytt Claude Project.
 2. Kopiera innehållet i `project/instructions.md` till Project Instructions.
 3. Lägg filerna under `project/knowledge/` i projektets Files/Knowledge.
+   Instruktionernas sökvägar till assistant/policies avser motsvarande filnamn i projektets Knowledge.
 4. Använd `project/runtime-contract.json` som maskinläsbar referens för hur distributionen realiserar canonical kontrakt.
 5. Starta en ny chat i projektet.
 

@@ -1,3 +1,5 @@
+> Historik: ersatt för aktuell byggning av MIGRATION-1.7.1.md.
+
 # Migrering till GPT Byggaren 1.6.21
 
 ## Versionshistorik och omfattning

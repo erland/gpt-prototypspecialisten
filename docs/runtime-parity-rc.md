@@ -6,7 +6,7 @@ Slutsteget verifierar att alla aktiva distributioner fortfarande representerar s
 
 ## Runtime parity
 
-Aktiva runtimes är ChatGPT Chat, Custom GPT, OpenCode och OpenAI Plugin. Parity-gaten verifierar att deras genererade runtime-kontrakt har samma canonicala projektion för:
+Aktiva runtimes är ChatGPT Chat, Claude Projects, Claude Skills, Claude Plugin, OpenCode och OpenAI Plugin. Parity-gaten verifierar att deras genererade runtime-kontrakt har samma canonicala projektion för:
 
 - capabilities,
 - artifacts,
@@ -29,7 +29,7 @@ En release candidate får bara skapas när:
 - inga blockerare eller varningar återstår,
 - senaste validering är `pass`,
 - slutlig project hygiene är `pass`,
-- `next_step` är tom,
+- `next_step` rekommenderar praktisk host-smoke före stabil release,
 - distributionsbygget har ett explicit `-rc.N`-versionsnummer,
 - delivery-manifestet motsvarar samma RC-version.
 
@@ -41,7 +41,7 @@ python scripts/validate_release_candidate.py --project-root . --version 0.1.0-rc
 
 ## Release candidate
 
-Aktuell release candidate är `0.1.0-rc.3`. Plugin-stödet utökar runtimeuppsättningen med OpenAI Plugin och ska praktiskt provköras tillsammans med Chat-, Custom GPT- och OpenCode-distributionerna innan en eventuell `0.1.0`-release.
+Projektversion 1.4.0 är en lokalt verifierad migrationsleverans. Praktisk host-smoke och GitHub Actions återstår.
 
 
 ## OpenAI Plugin parity
