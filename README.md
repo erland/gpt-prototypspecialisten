@@ -4,7 +4,7 @@ Canonical GPT-projekt för en UX-fokuserad prototypbyggare som skapar körbara, 
 
 ## Aktuell status
 
-Steg 1–12 i utvecklingsplanen är implementerade. Projektet har canonical instruktion, explicit stateful workflow, UX-/preview-/kodgenererings-/valideringskontrakt samt ChatGPT Chat-, Custom GPT-, OpenCode- och OpenAI Plugin-distributioner. Projektet är förberett som release candidate `0.1.0-rc.3`.
+Steg 1–13 är implementerade. Projektversion **1.4.0** migreras från tagg v1.3.0 till GPT Byggaren **1.7.1**. Sex aktiva distributioner härleds från samma core och sex skillmoduler: ChatGPT Chat, Claude Projects, Claude Skills, Claude Plugin, OpenCode och OpenAI Plugin. Custom GPT är historisk och inaktiv. Funktionell host-smoke och GitHub CI återstår.
 
 ## Validering
 
@@ -22,11 +22,10 @@ python scripts/validate_runtime_parity.py --project-root .
 ```bash
 python scripts/build_distributions.py \
   --project-root . \
-  --version 0.1.0-rc.3 \
-  --targets project,chat,custom_gpt,opencode,plugin
+  --version 1.4.0
 ```
 
-Genererade runtimepaket finns i `dist/`. Chat-distributionen kan bifogas i en ChatGPT-konversation. Custom GPT-distributionen innehåller Builder-underlag med instruktion, starters, capability-rekommendationer och runtime-kontrakt.
+Genererade runtimepaket finns i `dist/`. Chat-distributionen kan bifogas i en ChatGPT-konversation. Claude Plugin innehåller de sex befintliga skillsen och en ingångsskill (start).
 
 ## UX- och prototypworkflow
 
@@ -50,13 +49,13 @@ Build, hosting, huvudflöden, exempeldata, tre formfaktorer, accessibility och U
 
 Steg 6 aktiverar och validerar en Chat ZIP från canonical källor. Se `docs/chat-runtime.md`.
 
-## Custom GPT-runtime
+## Historisk Custom GPT-runtime
 
-Steg 7 aktiverar och validerar Builder-paketet utan att flytta kritiskt beteende till Knowledge. Installerade prototypplugins används som optional capability providers. Se `docs/custom-gpt-runtime.md`.
+Historiskt aktiverade steg 7 Builder-paketet (numera inaktivt) utan att flytta kritiskt beteende till Knowledge. Installerade prototypplugins används som optional capability providers. Se `docs/custom-gpt-runtime.md`.
 
 ## OpenCode-distribution
 
-OpenCode-paketet är workspace-first för faktisk implementation, build och validering och använder samma canonical beteende som Chat och Custom GPT.
+OpenCode-paketet är workspace-first för faktisk implementation, build och validering och använder samma canonical beteende som de andra aktiva distributionerna.
 
 ## OpenAI Plugin
 
@@ -68,8 +67,10 @@ Evalpaketet täcker idé, skärmdump, URL, responsiv översättning, formulär/f
 
 ## Runtime parity och RC
 
-Slutlig parity-gate jämför canonicala kontrakt mellan Chat, Custom GPT, OpenCode och OpenAI Plugin. RC-readiness kräver att alla plansteg är klara, att inga varningar eller blockerare finns kvar och att slutlig hygiene passerar.
+Slutlig parity-gate jämför canonicala kontrakt mellan samtliga sex aktiva distributioner. RC-readiness kräver att alla plansteg är klara, att inga varningar eller blockerare finns kvar och att slutlig hygiene passerar.
 
 ## GitHub Actions och release
 
 CI finns i `.github/workflows/ci.yml` och körs vid push, pull request och manuell dispatch. GitHub Release-byggning finns i `.github/workflows/release.yml`; release-taggen används som version och distributionspaket plus checksummor bifogas.
+
+Byggmotorn är versionslåst till 1.7.1 genom incheckade originalskript i scripts/. Ingen separat projektspecifik Engine krävs; runtime använder värdens kapabiliteter.

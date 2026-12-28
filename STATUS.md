@@ -1,11 +1,11 @@
 # Status – Prototypspecialisten
 
-- Steg 1–12: klara
-- Senast klart: OpenAI Plugin-distribution och fyr-runtime parity
-- Validering: PASS
-- Runtime parity: PASS
-- Hygiene: PASS
-- Nästa release candidate: `0.1.0-rc.3`
-- Nästa planerade steg: praktiskt smoke-testa `0.1.0-rc.3` och därefter publicera stabil release
+- Projektversion: 1.4.0 (föreslagen nästa release efter v1.3.0)
+- GPT Byggaren: 1.7.1
+- Steg 1–13: implementerade
+- Sex aktiva runtime-distributioner, inklusive Claude Plugin med start-skill
+- Lokal deterministisk validering och strukturell parity: PASS
+- Praktisk host-smoke och GitHub Actions: återstår; ingen release publicerad
+- Nästa steg: verifiera CI och provkör i respektive host innan release.
 
-OpenAI Plugin är implementerad och CI-validerad med `equivalent_runtime_dependent` parity. ChatGPT Chat, Custom GPT, OpenCode och OpenAI Plugin byggs från samma canonicala beteendekälla. Eftersom Plugin-stödet tillkom efter `0.1.0-rc.2` ska nästa praktiska provkörning göras som `0.1.0-rc.3`.
+Lint: 0 fel; två icke-blockerande GP122-varningar om policyreferenser i Knowledge. Se migrationsrapport.

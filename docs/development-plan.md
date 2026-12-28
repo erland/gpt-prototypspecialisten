@@ -104,3 +104,10 @@ Steg 10 slutför planen. När parity-, distributions-, hygiene- och RC-gates pas
 ## Release candidate efter Plugin-stöd
 
 Plugin-förändringen sker efter snapshoten för `0.1.0-rc.2`. Nästa release candidate ska därför vara `0.1.0-rc.3` så att praktisk smoke test omfattar Chat, Custom GPT, OpenCode och OpenAI Plugin från samma snapshot.
+
+## Steg 13 – Migrering till GPT Byggaren 1.7.1
+
+- Utgå från v1.3.0 och bevara core, assembly och samtliga sex befintliga skillkällor.
+- Lägg till Claude Plugin med start-skill samt verifiera alla sex targets.
+- Ersätt äldre byggmotor, uppdatera CI och dokumentation, kontrollera leveransmanifest.
+- Projektversion 1.4.0; host-smoke och GitHub CI före publicering. Tidigare RC-avsnitt är historik.

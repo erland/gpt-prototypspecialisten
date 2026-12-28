@@ -50,15 +50,20 @@ def test_approved_rc_recommends_stable_release():
     assert status['next_step']['recommended'] == 'stable_release'
 
 
+def projected_instruction(cfg):
+    from scripts.lib.canonical_skill_sources import projected_instruction as assemble
+    return assemble(ROOT, cfg, cfg["skills"]["definitions"])
+
 def test_custom_gpt_instruction_stays_within_configured_limit():
     cfg = load_cfg()
-    instruction = (ROOT / cfg['instructions']['canonical']).read_text(encoding='utf-8')
-    assert len(instruction) <= cfg['runtime']['custom_gpt']['instruction']['max_characters']
+    instruction = projected_instruction(cfg)
+    assert not cfg["runtime"]["custom_gpt"]["enabled"]
+    assert instruction.strip() == (ROOT / "assistant/instructions.md").read_text(encoding="utf-8").strip()
 
 
 def test_optional_prototype_tool_pipeline_is_capability_based():
     cfg = load_cfg()
-    instruction = (ROOT / cfg['instructions']['canonical']).read_text(encoding='utf-8')
+    instruction = projected_instruction(cfg)
     preview = (ROOT / 'assistant/policies/preview-contract.md').read_text(encoding='utf-8')
     external = cfg['capabilities']['requirements']['external_tools']
 

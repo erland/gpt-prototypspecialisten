@@ -6,7 +6,7 @@ project:
     exempeldata.
 profile: zip_first_advanced
 instructions:
-  canonical: assistant/instructions.md
+  canonical: assistant/core.md
   core_contract:
     enabled: true
     required_markers:
@@ -115,6 +115,7 @@ artifacts:
     chat_zip: runtime_package
     custom_gpt_zip: runtime_package
     opencode_zip: runtime_package
+    claude_plugin_zip: runtime_package
 workspace_state:
   contract_version: 1
   schema: schemas/workspace-state-contract.schema.json
@@ -208,9 +209,6 @@ analysis:
     - runtime_id: chatgpt_chat
       suitability: high
       planned_default: true
-    - runtime_id: claude_projects
-      suitability: medium
-      planned_default: false
     - runtime_id: opencode
       suitability: high
       planned_default: true
@@ -223,6 +221,10 @@ analysis:
     - runtime_id: claude_skills
       suitability: high
       planned_default: true
+    - runtime_id: claude_plugin
+      suitability: reduced
+      rationale: Canonical packaging available; host suitability requires review.
+      activate_by_default: true
 structure:
   conversation_starters:
     path: conversation-starters
@@ -241,31 +243,66 @@ skills:
     name: ux-analys
     description: Analysera användningsfall, referenser och användarflöden.
     source: assistant/skills/ux-analys/behavior.md
+    references:
+    - assistant/policies/ux-prototype-workflow.md
+    assets:
+    - templates/prototype-spec/README.md
+    - templates/prototype-spec/prototype-spec.yaml
+    scripts: []
   - id: responsiv-ux
     name: responsiv-ux
     description: Planera exempeldata och responsiv UX för mobil, tablet och desktop.
     source: assistant/skills/responsiv-ux/behavior.md
+    references:
+    - assistant/policies/ux-prototype-workflow.md
+    assets:
+    - templates/prototype-spec/README.md
+    - templates/prototype-spec/prototype-spec.yaml
+    scripts: []
   - id: preview-publicering
     name: preview-publicering
     description: Välj frivilliga integrationsverktyg för preview och verkliga screenshots.
     source: assistant/skills/preview-publicering/behavior.md
+    references:
+    - assistant/policies/preview-contract.md
+    assets:
+    - templates/preview/README.md
+    - templates/preview/preview-manifest.yaml
+    scripts: []
   - id: prototypbygge
     name: prototypbygge
     description: Bygg körbara React/TypeScript/Vite-prototyper och leverera projekt.
     source: assistant/skills/prototypbygge/behavior.md
+    references:
+    - assistant/policies/code-generation-contract.md
+    assets:
+    - templates/code-generation/codegen-contract.yaml
+    scripts: []
   - id: verifiering
     name: verifiering
     description: Validera byggning, tillstånd, användarflöden och kvalitetsgates.
     source: assistant/skills/verifiering/behavior.md
+    references:
+    - assistant/policies/validation-quality-gates.md
+    assets:
+    - templates/validation/UX-REVIEW.md
+    - templates/validation/validation-report.yaml
+    scripts: []
   - id: projektstatus
     name: projektstatus
     description: Hantera återupptagning och beständig projektstatus.
     source: assistant/skills/projektstatus/behavior.md
+    references:
+    - assistant/policies/workflow-policy.md
+    assets:
+    - schemas/project-status.schema.json
+    scripts: []
+  resource_policy: explicit
 knowledge_architecture:
-  canonical_root: knowledge
+  canonical_root: assistant/policies
   custom_gpt:
     priority:
-    - knowledge/*.md
+    - assistant/policies/*.md
 runtime:
   primary: none
   chat_zip:
@@ -327,12 +364,19 @@ runtime:
     validation:
       require_skill: true
       require_skill_frontmatter: true
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 build:
   build_chat_zip: true
   build_custom_gpt_zip: false
   build_claude_zip: true
   build_opencode_zip: true
   build_plugin_zip: true
+  build_claude_plugin_zip: true
 build_system:
   targets:
   - project
@@ -341,6 +385,7 @@ build_system:
   - claude_skills
   - opencode
   - plugin
+  - claude_plugin
   runtime_targets:
     chat:
       runtime_id: chatgpt_chat
@@ -372,6 +417,13 @@ build_system:
       builder: claude_skills
       artifact_type: claude_skills_zip
       filename_pattern: <project-id>-claude-skills-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
+  runtime_target_contract: 2
 ci:
   enabled: true
   workflow: .github/workflows/ci.yml
@@ -382,12 +434,15 @@ release:
     workflow: .github/workflows/release.yml
     version_source: github.event.release.tag_name
   candidate:
-    version: 0.1.0-rc.5
+    version: 1.4.0
     parity_validator: scripts/validate_runtime_parity.py
     readiness_validator: scripts/validate_release_candidate.py
-    active_runtimes:
+    active_runtimes: &id001
     - chatgpt_chat
+    - openai_plugin
     - claude_project
     - claude_skills
     - opencode
-    - openai_plugin
+    - claude_plugin
+runtime_parity:
+  registered_runtimes: *id001

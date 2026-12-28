@@ -2,7 +2,7 @@
 
 Canonical GPT-projekt för en UX-fokuserad expert på körbara, responsiva webbprototyper med realistisk exempeldata.
 
-Aktiverade och validerade runtimes: ChatGPT Chat, Custom GPT och OpenCode.
+Aktiverade distributionsmål: ChatGPT Chat, Claude Projects, Claude Skills, Claude Plugin, OpenCode och OpenAI Plugin. Custom GPT är historisk och inaktiv. Projektversion 1.4.0; GPT Byggaren 1.7.1.
 
 Auktoritativ status finns i `project-status.yaml`. Utvecklingsplan finns i `docs/development-plan.md`.
 
